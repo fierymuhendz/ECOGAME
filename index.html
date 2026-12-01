@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ekonomi Oyunu Giriş</title>
+  <meta name="description" content="Ekonomi tabanlı web oyunu: giriş yap veya şirketini kur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--BODY-START-->
+<div class="ticker" aria-label="Piyasa fiyatları">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<main class="shell">
+  <section class="pitch" aria-labelledby="pitch-title">
+    <div class="brand">
+      <div class="coin" aria-hidden="true">₺</div>
+      <span class="brand-name">EKONOMİ</span>
+    </div>
+    <h1 id="pitch-title">Ucuza al, pahalıya sat, <em>piyasaya hükmet.</em></h1>
+    <p class="lead">Küçük bir dükkânla başla, mal ticareti yap, fabrikalar kur ve diğer oyuncularla aynı piyasada rekabet et. Fiyatları arz ve talep belirler.</p>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <span class="chart-label">Altın · ons / canlı piyasa</span>
+        <span class="chart-value" id="chart-value">₺0,00</span>
+      </div>
+      <canvas id="sparkline" aria-hidden="true"></canvas>
+    </div>
+
+    <ul class="perks">
+      <li><span class="ic">01</span><span><b>Ticaret yap.</b> Buğdaydan petrole kadar mal al, sat, depola.</span></li>
+      <li><span class="ic">02</span><span><b>Üretime geç.</b> Hammaddeyi işleyip değerini artır.</span></li>
+      <li><span class="ic">03</span><span><b>Zirveye çık.</b> Net değerinle sıralamada yüksel.</span></li>
+    </ul>
+  </section>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="tabs" role="tablist" aria-label="Hesap">
+        <button class="tab" id="tab-giris" role="tab" data-tab="giris" aria-controls="panel-giris" aria-selected="true">Giriş Yap</button>
+        <button class="tab" id="tab-kayit" role="tab" data-tab="kayit" aria-controls="panel-kayit" aria-selected="false">Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ -->
+      <section class="panel" id="panel-giris" role="tabpanel" aria-labelledby="tab-giris">
+        <h2>Tekrar hoş geldin</h2>
+        <p class="sub">Piyasa sen yokken de çalıştı. Hesabına gir ve kasanı kontrol et.</p>
+        <form id="form-giris" novalidate>
+          <div class="field">
+            <label for="giris-kullanici">Kullanıcı adı veya e-posta</label>
+            <input id="giris-kullanici" name="kullanici" type="text" autocomplete="username" placeholder="ör. tuccar_ali">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="giris-sifre">Şifre</label>
+            <div class="input-wrap has-toggle">
+              <input id="giris-sifre" name="sifre" type="password" autocomplete="current-password" placeholder="••••••••">
+              <button type="button" class="toggle-pw" data-for="giris-sifre" aria-pressed="false">Göster</button>
+            </div>
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input id="giris-hatirla" type="checkbox"> Beni hatırla</label>
+            <button type="button" class="link" id="sifremi-unuttum">Şifremi unuttum</button>
+          </div>
+          <button class="btn" type="submit">Giriş Yap</button>
+          <div class="toast" id="toast-giris" role="status" hidden></div>
+        </form>
+        <p class="switch-note">Hesabın yok mu? <button type="button" class="link" data-goto="kayit">Şirketini kur</button></p>
+      </section>
+
+      <!-- KAYIT -->
+      <section class="panel" id="panel-kayit" role="tabpanel" aria-labelledby="tab-kayit" hidden>
+        <h2>Şirketini kur</h2>
+        <p class="sub">Birkaç bilgiyle hesabını aç, ilk ticaretini bugün yap.</p>
+        <form id="form-kayit" novalidate>
+          <div class="field">
+            <label for="kayit-kullanici">Kullanıcı adı</label>
+            <input id="kayit-kullanici" name="kullanici" type="text" autocomplete="username" placeholder="ör. tuccar_ali" maxlength="16">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="kayit-sirket">Şirket adı</label>
+            <input id="kayit-sirket" name="sirket" type="text" placeholder="ör. Anadolu Ticaret A.Ş." maxlength="32">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="kayit-eposta">E-posta</label>
+            <input id="kayit-eposta" name="eposta" type="email" autocomplete="email" placeholder="ad@ornek.com">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="kayit-sifre">Şifre</label>
+            <div class="input-wrap has-toggle">
+              <input id="kayit-sifre" name="sifre" type="password" autocomplete="new-password" placeholder="En az 8 karakter">
+              <button type="button" class="toggle-pw" data-for="kayit-sifre" aria-pressed="false">Göster</button>
+            </div>
+            <div class="strength" id="strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span class="strength-text" id="strength-text">En az 8 karakter; harf ve rakam karışık olsun.</span>
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="kayit-sifre2">Şifre (tekrar)</label>
+            <input id="kayit-sifre2" name="sifre2" type="password" autocomplete="new-password" placeholder="Şifreni tekrar yaz">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="capital">
+            <span>Başlangıç sermayen</span>
+            <strong>₺10.000</strong>
+          </div>
+          <div>
+            <label class="check"><input id="kayit-kosul" type="checkbox"> <span><span style="color:var(--brass)">Oyun kurallarını</span> ve gizlilik politikasını okudum, kabul ediyorum.</span></label>
+            <span class="err" id="kosul-err" aria-live="polite" style="color:var(--down);font-size:.8rem;display:block"></span>
+          </div>
+          <button class="btn" type="submit">Kayıt Ol ve Başla</button>
+          <div class="toast" id="toast-kayit" role="status" hidden></div>
+        </form>
+        <p class="switch-note">Zaten hesabın var mı? <button type="button" class="link" data-goto="giris">Giriş yap</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">Önizleme sürümü · Hesap sistemi henüz sunucuya bağlı değil.</footer>
+<!--BODY-END-->
+<script src="js/auth.js"></script>
+</body>
+</html>
